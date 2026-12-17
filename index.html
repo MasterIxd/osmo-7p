@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кнопки Osmo Mobile 7P</title>
+<meta name="claude:search" content="Краткая инструкция к стабилизатору DJI Osmo Mobile 7P на русском: каждая кнопка и жест, пошаговые сюжеты съёмки, первый запуск и решение неполадок. Нажимаешь строку, и нарисованный стабилизатор показывает действие анимацией; рядом ссылки на видео с нужной секунды. Жёлтое поле с рисунком и список кнопок. Шпаргалка, мануал, gimbal cheat sheet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161614);--ink:light-dark(#171714,#f3f1ea);--mut:light-dark(#5d5b54,#b3afa3);--line:light-dark(#dedbd1,#36342f);--sel:light-dark(#fff3b8,#3d3510);--y:light-dark(#ffd42a,#e2b400);--red:#e0301e;--link:light-dark(#b3200f,#ff8d7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+main{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr)}
+#stage{position:sticky;top:0;height:100vh;height:100svh;background:var(--y);color:#171714;overflow:hidden;z-index:2}
+#list{padding:clamp(24px,4vw,56px) clamp(16px,4vw,56px) 56px;max-width:820px}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 0 12px;font-weight:700;letter-spacing:-.02em}
+h2{font-size:25px;line-height:1.15;margin:0;font-weight:700}
+p{margin:0 0 12px;max-width:62ch}
+.mut{color:var(--mut)}
+a{color:var(--link)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:8px 0 4px;margin-bottom:8px}
+nav a{flex:none;padding:10px 14px;border-radius:22px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500}
+section{padding-top:36px}
+section>p{margin:6px 0 10px;color:var(--mut)}
+.row{border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row.on{background:var(--sel)}
+.row button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;width:100%;padding:13px 10px;min-height:48px;align-items:start}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:-2px}
+.g{font-size:14px;line-height:1.3;color:var(--mut)}
+.g i{display:flex;gap:4px;height:14px;align-items:center;margin:4px 0 4px}
+.g b{width:11px;height:11px;border-radius:6px;background:var(--ink)}.g b.h{width:38px}
+.g b.o{background:none;border:2px solid var(--ink);width:14px;height:14px;border-radius:50%}
+.t{font-weight:500}.t em{font-style:normal;font-size:13px;font-weight:600;background:var(--ink);color:var(--bg);border-radius:6px;padding:2px 7px;margin-left:4px;white-space:nowrap}.t small{display:block;font-weight:400;font-size:15px;color:var(--mut);margin-top:2px}
+.v{display:flex;flex-wrap:wrap;gap:0 18px;padding:0 10px 8px 140px}
+.v a{font-size:15px;padding:9px 0;min-height:40px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:12px 0 0}
+dt{display:flex;align-items:center;gap:8px;font-weight:500}dd{margin:0;color:var(--mut)}
+dt::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--c)}
+ul{padding-left:20px;margin:10px 0 0}li{margin-bottom:8px}
+h3{font-size:19px;line-height:1.25;margin:26px 0 2px;font-weight:600}.sc .v,.fix .v{padding:0}.fix ol,.fix ul{margin:4px 0 0}.fix li{margin-bottom:5px}
+.show{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;padding:10px 16px;margin-top:6px;border:1px solid var(--line);border-radius:22px;font-size:15px;font-weight:500}.show.on{background:var(--sel)}
+footer{margin-top:40px;font-size:14px;color:var(--mut)}
+
+/* сцена */
+#cap{position:absolute;left:0;right:0;bottom:0;padding:14px 20px 18px;font-weight:600;font-size:18px;line-height:1.25;min-height:76px;background:#171714;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px}
+#again{all:unset;cursor:pointer;flex:none;font-size:15px;font-weight:500;padding:11px 14px;border:1px solid #77746a;border-radius:22px}
+#box{position:absolute;inset:0 0 76px}
+#rig{--pan:0;--tilt:0;--roll:0;--hx:0;--hy:0;--hz:0;--fx:0;--zoom:1;--bz:1;--px:0;--jx:0;--jy:0;--wh:0;--ext:0;--lum:0;--ct:#fff;--led:#e0301e;--d:.6s;--all:1;position:absolute;left:50%;top:var(--top,0);margin-left:-200px;width:400px;height:580px;perspective:1100px;transform-origin:50% 0;transform:scale(var(--k,1))}
+#in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s;transform:scale(var(--all));transform-origin:50% 0}
+#rig .m{transition:transform var(--d) ease-in-out}
+#head{position:absolute;left:0;top:0;width:400px;height:300px;transform-style:preserve-3d;transform-origin:200px 145px;transform:rotateY(calc(var(--pan)*-1deg)) rotateX(calc(var(--tilt)*-1deg))}
+#arm{position:absolute;inset:0;transform:translateZ(-16px);overflow:visible}
+#ph{position:absolute;left:136px;top:15px;width:128px;height:256px;transform-style:preserve-3d;transform:translateX(calc(var(--fx)*1px)) rotateZ(calc(var(--roll)*1deg))}
+.face{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;background:#171714}
+.back{transform:rotateY(180deg);background:#33322e}
+.back::before{content:"";position:absolute;left:12px;top:12px;width:46px;height:46px;border-radius:13px;background:#171714;box-shadow:inset 13px 13px 0 -4px #55534c}
+.back::after{content:"";position:absolute;left:39px;top:103px;width:50px;height:50px;border-radius:50%;background:#8b8880;border:5px solid #a9a69d}
+.clamp{position:absolute;top:100px;width:9px;height:56px;border-radius:4px;background:#77746a}
+#scr{position:absolute;inset:6px;border-radius:15px;overflow:hidden;background:#9fd4ea}
+#world,#front{position:absolute;left:50%;top:50%;width:700px;height:700px;margin:-350px}
+#world{transform:rotate(calc(var(--roll)*-1deg)) scale(var(--zoom)) translate(calc(var(--pan)*-2.4px),calc(var(--tilt)*2.6px))}
+#front{transform:rotate(calc(var(--roll)*-1deg));opacity:0;background:#f2b8a0}
+svg{display:block}#world svg,#front svg{position:absolute;inset:0}
+.soft{filter:blur(7px);opacity:0;transition:opacity .8s}
+.blur .soft{opacity:1}
+.bgs{transform:scale(var(--bz))}#man{transform:translateX(calc(var(--px)*1px))}
+.selfie #front{opacity:1}
+#ui{position:absolute;inset:0;color:#fff;font-size:12px;font-weight:600;text-align:center}
+.land #ui{inset:auto;left:50%;top:50%;width:244px;height:116px;margin:-58px -122px;transform:rotate(-90deg)}
+#ui span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:#171714cc;padding:2px 8px;border-radius:9px}
+#tag{top:9px}#mode{bottom:10px}
+#tag:empty,#mode:empty{display:none}
+.rec #tag{background:var(--red)}
+#fr{position:absolute;left:50%;top:50%;width:54px;height:92px;margin:-40px -27px;border:3px solid #35c759;border-radius:8px;opacity:0}
+.track #fr{opacity:1}
+#fl,#off{position:absolute;inset:0;background:#fff;opacity:0}
+#fl.go{animation:fl .3s}@keyframes fl{0%{opacity:1}100%{opacity:0}}
+#off{background:#0b0b0a;transition:opacity .4s}.dim #off{opacity:.82}
+#play{position:absolute;inset:0;background:#171714;display:none;place-items:center}
+.playb #play{display:grid}
+#mod{position:absolute;left:-39px;top:92px;width:34px;height:74px;border-radius:9px;background:#45433d;display:none}
+.mod #mod{display:block}
+#mod i{position:absolute;left:6px;top:7px;width:22px;height:30px;border-radius:5px;background:#8d8a80}
+#mod i::after{content:"";position:absolute;inset:0;border-radius:5px;background:var(--ct);opacity:var(--lum);box-shadow:0 0 26px 14px var(--ct);transition:opacity .5s}
+#mod u{position:absolute;left:6px;top:42px;width:22px;height:4px;border-radius:2px;background:var(--led)}
+#mod s{position:absolute;left:9px;top:51px;width:16px;height:16px;border-radius:50%;background:#171714;border:3px solid #77746a}
+.pulse #mod u{animation:pu .5s infinite alternate}@keyframes pu{to{opacity:.15}}
+#hand{position:absolute;left:126px;top:288px;width:148px;height:292px;transform-origin:50% 0;transform:translateY(calc(var(--ext)*1px)) rotateY(calc(var(--hy)*-1deg)) rotateX(calc(var(--hx)*1deg)) rotateZ(calc(var(--hz)*1deg));overflow:visible}
+#rod{position:absolute;left:186px;top:296px;width:28px;height:230px;transform-origin:50% 0;transform:scaleY(calc(var(--ext)/230));background:linear-gradient(90deg,#a9a69d,#e6e4dc 45%,#8b8880)}
+.legs{transition:transform .6s;transform:scaleY(0);transform-origin:74px 268px}.tri .legs{transform:none}
+.b{cursor:pointer;transition:fill .12s}
+.b.p{fill:var(--red)!important}
+#stick{transform:translate(calc(var(--jx)*6px),calc(var(--jy)*-6px))}
+#ribs{transform:translateY(calc(var(--wh)*1px))}
+.led{fill:#5b5950}.led.a{fill:#4be06a}.dim .led{fill:#5b5950}.nobt .led:first-child{animation:pu .7s infinite alternate}.full .led:nth-child(4){fill:#5b5950}
+#side{position:absolute;right:12px;bottom:88px;width:106px;text-align:center;font-size:13px;font-weight:600;line-height:1.2}
+#side svg{width:78px;margin:0 auto 2px}
+#cnt{position:absolute;left:18px;top:16px;font-size:15px;font-weight:600;line-height:1.25;max-width:105px}
+#cnt i{display:flex;gap:5px;margin-top:7px}#cnt b{width:15px;height:15px;border-radius:9px;border:2px solid #171714}#cnt b.h{width:52px}#cnt b.f{background:var(--red);border-color:var(--red)}
+@media(max-width:679px){main{display:block}#stage{height:47svh;min-height:320px}html{scroll-padding-top:calc(max(47svh,320px) + 8px)}
+#cap{min-height:58px;font-size:16px;padding:8px 16px}#box{inset:6px 0 60px}#side{bottom:64px;right:4px;width:84px}#side svg{width:54px}.row button{grid-template-columns:100px minmax(0,1fr);padding-inline:6px}.v{padding-left:118px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<main>
+<div id="stage">
+ <div id="box"><div id="rig"><div id="in">
+  <div id="rod" class="m"></div>
+  <div id="head" class="m">
+   <svg id="arm" viewBox="0 0 400 300"><path d="M205 292 L262 284 L322 190" fill="none" stroke="#5f5d55" stroke-width="25" stroke-linejoin="round" stroke-linecap="round"/><path d="M200 287 L258 279 L316 186" fill="none" stroke="#85827a" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><path d="M318 186 L205 143" stroke="#77746a" stroke-width="20" stroke-linecap="round"/><circle cx="262" cy="282" r="15" fill="#a9a69d"/><circle cx="262" cy="282" r="8" fill="#77746a"/><circle cx="319" cy="188" r="21" fill="#a9a69d"/><circle cx="319" cy="188" r="13" fill="#77746a"/></svg>
+   <div id="ph" class="m">
+    <div class="face"><div id="scr">
+     <div id="world" class="m">
+      <svg class="m bgs" viewBox="0 0 700 700"><defs><g id="bg"><rect width="700" height="700" fill="#8fd0ec"/><circle cx="420" cy="215" r="30" fill="#fff6c9"/><path d="M0 360 L110 270 L210 345 L320 250 L430 350 L540 265 L700 370 V700 H0Z" fill="#7fa7c4"/><path d="M0 385 Q180 330 360 380 T700 365 V700 H0Z" fill="#5f9a63"/><path d="M0 430 Q300 395 700 425 V700 H0Z" fill="#d9c08a"/><g fill="#2f6d45"><circle cx="265" cy="350" r="24"/><circle cx="455" cy="345" r="30"/><circle cx="130" cy="350" r="27"/><circle cx="575" cy="350" r="25"/></g><path d="M265 360v45M455 360v50M130 360v45M575 360v45" stroke="#6b4a2f" stroke-width="7"/></g></defs><use href="#bg"/></svg>
+      <svg class="soft" viewBox="0 0 700 700"><use href="#bg"/></svg>
+      <svg viewBox="0 0 700 700"><g id="man" class="m"><ellipse cx="350" cy="424" rx="22" ry="5" fill="#a98f5c"/><path d="M343 388 L339 422 M357 388 L361 422" stroke="#23304f" stroke-width="10" stroke-linecap="round"/><rect x="334" y="341" width="32" height="51" rx="12" fill="#e0301e"/><circle cx="350" cy="327" r="13" fill="#e5a983"/><path d="M337 326a13 13 0 0 1 26-2q-13-5-26 2Z" fill="#3a2419"/></g></svg>
+     </div>
+     <div id="front" class="m"><svg viewBox="0 0 700 700"><path d="M285 480q0-82 65-82t65 82v220H285Z" fill="#23304f"/><rect x="338" y="375" width="24" height="36" fill="#cf916c"/><ellipse cx="350" cy="346" rx="29" ry="36" fill="#e5a983"/><path d="M319 350q-6-50 31-50t31 50q-8-25-31-27t-31 27Z" fill="#3a2419"/><circle cx="339" cy="347" r="3"/><circle cx="361" cy="347" r="3"/><path d="M340 362q10 8 20 0" stroke="#8a4a33" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g stroke="#cf916c" stroke-linecap="round" fill="none" id="gs"><g id="palm" stroke-width="7" display="none"><path d="M384 436v-18M378 414v-25M385 412v-31M392 412v-30M399 414v-24M374 424l-8-11"/><rect x="377" y="411" width="23" height="22" rx="7" fill="#cf916c"/></g><g id="vee" stroke-width="7" display="none"><path d="M388 440v-14M383 415l-7-33M392 415l8-33"/><circle cx="388" cy="420" r="9" fill="#cf916c" stroke-width="4"/></g><g id="frame" stroke-width="8" display="none"><path d="M312 452v-42M312 452h24M390 400v42M390 400h-24" transform="translate(0 4)"/></g></g></svg></div>
+     <div id="ui"><span id="tag"></span><span id="mode"></span></div><div id="fr"></div>
+     <div id="play"><svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="25" fill="none" stroke="#fff" stroke-width="3"/><path d="M21 16l18 11-18 11Z" fill="#fff"/></svg></div>
+     <div id="fl"></div><div id="off"></div>
+    </div></div>
+    <div class="face back"></div>
+    <i class="clamp" style="left:-7px"></i><i class="clamp" style="right:-7px"></i>
+    <div id="mod"><i></i><u></u><s></s></div>
+   </div>
+  </div>
+  <svg id="hand" class="m" viewBox="0 0 148 292">
+   <g class="legs" stroke="#5f5d55" stroke-width="10" stroke-linecap="round"><path d="M74 270L22 284M74 270L126 284M74 270V286"/></g>
+   <path d="M36 22h76l-3 226q0 20-18 20H57q-18 0-18-20Z" fill="#9b988f"/><path d="M92 22h20l-3 226q0 20-18 20h-6q8-5 8-22Z" fill="#7d7a71"/><path d="M41 24h5l2 222h-4Z" fill="#c4c1b8"/>
+   <rect x="33" y="0" width="82" height="25" rx="7" fill="#b9b6ad"/><rect x="33" y="15" width="82" height="10" rx="5" fill="#85827a"/>
+   <g data-b="wheel"><rect x="17" y="80" width="22" height="34" rx="5" class="b" id="b-wheel" fill="#3b3934"/><g id="ribs" class="m" stroke="#8b8880" stroke-width="2" pointer-events="none"><path d="M20 87h15M20 93h15M20 99h15M20 105h15"/></g></g>
+   <rect x="43" y="34" width="62" height="31" rx="9" fill="#24231f"/>
+   <g id="leds"><circle class="led" cx="51" cy="43" r="2.8"/><circle class="led" cx="60" cy="43" r="2.8"/><circle class="led" cx="69" cy="43" r="2.8"/><circle class="led" cx="51" cy="55" r="2.8"/><circle class="led" cx="60" cy="55" r="2.8"/><circle class="led" cx="69" cy="55" r="2.8"/></g>
+   <g data-b="m"><circle cx="91" cy="49" r="10.5" class="b" id="b-m" fill="#4a4841"/><path d="M86 53v-8l5 5 5-5v8" stroke="#fff" stroke-width="2" fill="none" pointer-events="none"/></g>
+   <g data-b="joy"><circle cx="62" cy="96" r="20" fill="#6d6a62" class="b"/><g id="stick" class="m"><circle cx="62" cy="96" r="12.5" class="b" id="b-joy" fill="#24231f"/><circle cx="62" cy="96" r="6" fill="#55534c" pointer-events="none"/></g></g>
+   <g data-b="shut"><circle cx="96" cy="84" r="9.5" class="b" id="b-shut" fill="#4a4841"/><circle cx="96" cy="84" r="3.6" fill="#fff" pointer-events="none"/></g>
+   <g data-b="sw"><circle cx="93" cy="111" r="9.5" class="b" id="b-sw" fill="#4a4841"/><path d="M88.500 111a4.500 4.500 0 0 1 8-2.500M97.500 111a4.500 4.500 0 0 1-8 2.500" stroke="#fff" stroke-width="1.800" fill="none" pointer-events="none"/></g>
+  </svg>
+ </div></div></div>
+ <div id="cnt" aria-hidden="true"></div>
+ <div id="side"><svg viewBox="0 0 78 104"><path d="M18 4l46 10-2 22 4 20-4 48H28l-2-36q-10-6-12-16Z" fill="#9b988f"/><path d="M52 12l12 2-2 22 4 20-4 48h-9Z" fill="#7d7a71"/><g data-b="trig"><rect x="7" y="27" width="13" height="32" rx="5" class="b" id="b-trig" fill="#24231f"/></g><rect x="27" y="28" width="10" height="20" rx="5" fill="#55534c"/><circle cx="51" cy="50" r="9" fill="#3b3934"/><rect x="66" y="50" width="8" height="13" rx="3" fill="#3b3934"/></svg>Вид сбоку, курок слева</div>
+ <div id="cap"><span id="ct" aria-live="polite"></span><button id="again">Повторить</button></div>
+</div>
+<div id="list">
+ <h1>Osmo Mobile 7P: что делает каждая кнопка</h1>
+ <p>Нажмите строку, и стабилизатор на рисунке покажет действие. Ссылки открывают YouTube сразу на нужной секунде. Ролики DJI и Jeven Dovey на английском, русские подписаны.</p>
+ <p class="mut">Строки с пометкой Mimo рассчитаны на приложение DJI Mimo. Остальное работает и в обычной камере, но набор функций зависит от модели телефона.</p>
+ <nav id="nav" aria-label="Разделы"></nav>
+ <section id="want"><h2>Хочу снять</h2><p>Выберите сюжет и пройдите шаги по порядку.</p><div id="scs"></div></section>
+ <div id="secs"></div>
+ <section id="lights"><h2>Индикаторы</h2>
+  <dl><dt style="--c:#2fae4d">Больше 60%</dt><dd>заряд, горит зелёным</dd><dt style="--c:#f0b400">20-60%</dt><dd>заряд, горит жёлтым</dd><dt style="--c:#e0301e">6-19%</dt><dd>заряд, горит красным. Быстро мигает красным: осталось 5% или меньше</dd></dl>
+  <p style="margin-top:14px">Значок Bluetooth горит зелёным, если телефон подключён, и плавно мигает, если нет. Если мигают значки режимов, смотрите раздел «Не работает».</p></section>
+ <section id="fix"><h2>Не работает</h2><div id="fixes"></div></section>
+ <section id="notes"><h2>Как не сломать</h2>
+  <ul><li>Штатив рассчитан на ровную поверхность без ветра. В руке держите за ручку, а не только за ножки.</li>
+  <li>Удлинитель после съёмки задвигайте и обязательно убирайте перед складыванием.</li>
+  <li>После выключения дождитесь, пока стабилизатор сам повернётся в положение для складывания.</li>
+  <li>Телефон, зажим и модуль можно снимать и ставить обратно вместе, одним блоком.</li></ul></section>
+ <footer>Жесты сверены с <a href="https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/osmo-mobile-7-series/20260727/Osmo_Mobile_7_Series_User_Manual_v1.6_en.pdf">мануалом DJI v1.6, июнь 2026</a>. Рисунок схематичный.</footer>
+</div>
+</main>
+<script>
+{
+// Видео: ключ = id строки или раздела, t = секунда старта
+const CH={b:['Tqg0JnkYZy8','DJI'],f:['SAjbk-Mnc78','DJI'],d:['EcJOMdu8D64','DJI'],a:['3kzdVWHoMKM','DJI'],u:['-HHv_2WQsls','DJI'],r:['CrXtDYX8iVE','На русском'],t:['NSurixFoVHc','На русском'],j:['XF5tMiy4AAs','Jeven Dovey']};
+const VID={'start-charge':['u18'],'start-open':['u30'],'start-clamp':['u57'],'start-bt':['u104'],'start-app':['u198'],
+'trig-1':['b185','a58','r819'],'trig-2':['b189','r833'],'trig-3':['b194','r877'],'trig-h':['b201','f132','r857'],'trig-1h':['b206'],
+'m-1':['b8','r710'],'m-2':['b42'],'m-3':['b32'],'m-h':['u364'],
+'modes-ptf':['f21'],'modes-pf':['f45'],'modes-fpv':['f80','r783'],'modes-spin':['f110','r811'],
+'joy-x':['b53'],'joy-y':['b53'],'shut-1':['b76'],'shut-2':['b77'],'shut-h':['b86'],
+'sw-1':['b104','r702'],'sw-2':['b98','r702'],'sw-3':['b110'],
+'wheel-r':['b154','t623'],'wheel-1':['b149'],'wheel-h':['b119','r1083'],'wheel-2':['b138'],
+module:['d21'],'module-palm':['d88','r961'],'module-frame':['d97','r1661'],'module-vee':['d117','t487'],'module-light':['d186'],
+'app-dyn':['j3850'],'app-tl':['j3886'],'app-ml':['j3938'],'app-hl':['j3954'],'app-pano':['j3770'],'app-slow':['j3824'],
+'body-rod':['u85'],'body-legs':['u43']};
+const G={1:['1 раз','.'],2:['2 раза','..'],3:['3 раза','...'],h:['Удержать','-'],'1h':['1 раз, потом удержать','.-'],r:['Крутить','o'],j:['Отклонить','o'],a3:['Вместе, дольше 1 с','---'],pl:['Ладонь, 1 с','o'],fr:['Две «L» руками','o'],ve:['Знак V','o'],x:['Рукой','o'],tl:['Ручкой','o'],e:['На экране','o']};
+const $=i=>document.getElementById(i),rig=$('rig');
+const wait0=ms=>new Promise(r=>setTimeout(r,ms));
+let sm=false,tok=0,cur='sc0-0',taps=0;
+const base={pan:0,tilt:0,roll:0,hx:0,hy:0,hz:0,fx:0,zoom:1,bz:1,px:0,jx:0,jy:0,wh:0,ext:0,lum:0,ct:'#fff',led:'#e0301e',all:1};
+const KL=['selfie','land','rec','track','dim','playb','mod','pulse','blur','tri','nobt'];
+const mk=my=>{
+ const ok=()=>{if(my!==tok)throw 0};
+ const a={
+  w:async ms=>{await wait0(ms);ok()},
+  set:async(o,ms=700)=>{rig.style.setProperty('--d',ms+'ms');for(const k in o)rig.style.setProperty('--'+k,o[k]);await a.w(ms+60)},
+  k:(c,on=true)=>rig.classList.toggle(c,on),
+  cap:t=>{$('ct').textContent=t},
+  tag:t=>{$('tag').textContent=t},md:t=>{$('mode').textContent=t},
+  dot:()=>{const d=$('cnt').querySelectorAll('b')[taps++];if(d)d.classList.add('f')},
+  press:async(b,n=1)=>{for(let i=0;i<n;i++){$('b-'+b).classList.add('p');a.dot();await a.w(190);$('b-'+b).classList.remove('p');await a.w(190)}await a.w(150)},
+  hold:async b=>{$('b-'+b).classList.add('p');a.dot();await a.w(450)},
+  rel:async b=>{$('b-'+b).classList.remove('p');await a.w(300)},
+  flash:async()=>{const f=$('fl');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');await a.w(260)},
+  led:i=>{document.querySelectorAll('.led').forEach((e,j)=>e.classList.toggle('a',j===0||j===3||j===i))},
+  hand:g=>{for(const x of['palm','vee','frame'])$(x).setAttribute('display',x===g?'inline':'none')}
+ };return a};
+const reset=async a=>{rig.style.setProperty('--d','350ms');for(const k in base)rig.style.setProperty('--'+k,base[k]);KL.forEach(c=>a.k(c,false));document.querySelectorAll('.b.p').forEach(e=>e.classList.remove('p'));a.tag('');a.md('Видео');a.led(1);a.hand('');taps=0;$('cnt').querySelectorAll('b').forEach(b=>b.classList.remove('f'));await a.w(650)};
+// движения ручки в режимах следования: f = [pan,tilt,roll], что телефон повторяет
+const follow=async(a,f,led,name)=>{a.led(led);a.md(name);
+ a.cap(f[0]?'Ручка влево-вправо: телефон поворачивается следом':'Ручка поворачивается, телефон смотрит туда же');
+ for(const s of[32,-32,0])await a.set({hy:s,pan:f[0]*s},850);
+ a.cap(f[1]?'Ручка вперёд-назад: телефон наклоняется следом':'Ручка вперёд-назад: наклон телефона не меняется');
+ for(const s of[28,-24,0])await a.set({hx:s,tilt:f[1]*s*.8},850);
+ a.cap(f[2]?'Ручка набок: телефон заваливается следом':'Ручка набок: горизонт остаётся ровным');
+ for(const s of[26,-26,0])await a.set({hz:s,roll:f[2]*s},850)};
+const S=[
+['start','Первый запуск','По порядку, один раз.',[
+ ['charge','x','1. Зарядите стабилизатор','Порт USB-C на ручке. Заряжен, когда индикатор батареи погас.',async a=>{a.k('dim');a.cap('Индикатор погас: заряд полный');await a.w(1800)}],
+ ['open','x','2. Разложите его','Включится сам, кнопку нажимать не нужно.',async a=>{a.k('dim');await a.set({fx:-330},50);a.cap('Раскладываем');await a.w(900);a.k('dim',false);a.cap('Включился');await a.w(1100)}],
+ ['clamp','x','3. Наденьте зажим на телефон и примагнитьте','Зажим ставьте ровно по центру, значком камеры к камере телефона. Метки на зажиме и стабилизаторе должны совпасть.',async a=>{await a.set({fx:-330},50);a.cap('Телефон с зажимом к магниту, метка к метке');await a.w(500);await a.set({fx:0},1200);a.cap('Держится на магните');await a.w(1000)}],
+ ['mode','1','4. Проверьте, что горит значок режима','Не горит ни один: нажмите M, чтобы включить стабилизацию.',async a=>{a.led(-1);a.cap('Значок режима не горит');await a.w(900);await a.press('m');a.led(1);a.cap('Загорелся: стабилизация работает');await a.w(1200)}],
+ ['bt','e','5. Подключите Bluetooth','В настройках телефона выберите устройство, имя которого начинается с OM7P.',async a=>{a.k('nobt');a.md('');a.tag('Bluetooth');a.cap('Значок мигает: телефон не подключён');await a.w(1500);a.tag('OM7P подключён');a.k('nobt',false);a.cap('Горит ровно: подключён');await a.w(1300)}],
+ ['app','e','6. Поставьте DJI Mimo и обновите прошивку','Приложение само предложит обновление. Индикатор батареи должен гореть зелёным. До конца обновления из Mimo не выходите.',async a=>{a.md('');for(const n of[20,55,80,100]){a.tag('Обновление '+n+'%');a.cap('Не закрывайте приложение');a.led(n%3?1:2);await a.w(600)}a.tag('Готово');await a.w(800)}]]],
+['trig','Курок','Сзади на ручке, под указательным пальцем.',[
+ ['1','1','Включить или выключить слежение за объектом','ActiveTrack: объект остаётся в кадре, телефон поворачивается за ним сам.',async a=>{await a.press('trig');a.k('track');a.cap('Объект захвачен, телефон едет за ним');for(const p of[26,-22,0])await a.set({px:p*2.4,pan:p},1300);await a.press('trig');a.k('track',false);a.cap('Ещё одно нажатие: слежение выключено');await a.w(900)}],
+ ['2','2','Вернуть телефон в центр','',async a=>{a.cap('Телефон смотрит в сторону');await a.set({pan:40,tilt:16},700);await a.press('trig',2);a.cap('Телефон вернулся в центр');await a.set({pan:0,tilt:0},600);await a.w(900)}],
+ ['3','3','Развернуть телефон на 180°','Например, перейти к съёмке себя основной камерой.',async a=>{await a.press('trig',3);a.cap('Телефон развернулся на 180°');await a.set({pan:180},1300);await a.w(1100)}],
+ ['h','h','Зафиксировать направление, пока держите','Режим Lock: ручка двигается, телефон смотрит в одну точку. Отпустили, и он выключился.',async a=>{await a.hold('trig');a.cap('Держим: ручка крутится, телефон не двигается');for(const s of[34,-34,0])await a.set({hy:s},800);for(const s of[25,-25,0])await a.set({hz:s},600);await a.rel('trig');a.cap('Отпустили: телефон снова следует за ручкой');for(const s of[25,0])await a.set({hy:s,pan:s},800)}],
+ ['1h','1h','Ускорить поворот, пока держите','Телефон быстрее догоняет ручку. Подходит для резких переводов камеры.',async a=>{a.cap('Обычная скорость');await a.set({hy:34},300);await a.set({pan:34},1300);await a.set({hy:0,pan:0},700);await a.press('trig');await a.hold('trig');a.cap('Быстрый режим: телефон почти не отстаёт');for(const s of[34,-34,0]){await a.set({hy:s,pan:s},320);await a.w(250)}await a.rel('trig')}]]],
+['m','Кнопка M','Справа вверху на панели. Она же питание.',[
+ ['1','1','Включить, а потом переключать режимы','Режимы идут по кругу: PTF, PF, FPV, SpinShot. Если стабилизатор сложен и выключен, нажатие показывает заряд.',async a=>{for(const[n,l]of[['PF',2],['FPV',5],['SpinShot',4],['PTF',1]]){taps=0;await a.press('m');a.led(l);a.md(n);a.cap('Режим '+n);await a.w(750)}}],
+ ['2','2','Включить или выключить зарядку телефона от модуля','Модуль должен быть соединён с телефоном кабелем.',async a=>{a.k('mod');await a.press('m',2);a.tag('Зарядка');a.cap('Телефон заряжается через модуль');await a.w(1500);taps=0;await a.press('m',2);a.tag('');a.cap('Зарядка выключена');await a.w(900)}],
+ ['3','3','Режим ожидания','Выйти можно любой кнопкой.',async a=>{await a.press('m',3);a.k('dim');a.cap('Ожидание');await a.w(1500);await a.press('shut');a.k('dim',false);a.cap('Любая кнопка будит стабилизатор');await a.w(900)}],
+ ['h','h','Выключить','Моторы сами повернутся в положение для складывания.',async a=>{await a.hold('m');await a.w(700);await a.rel('m');a.k('dim');a.cap('Выключен');await a.w(1300)}]]],
+['modes','Режимы следования','Что телефон повторяет за рукой. Переключаются кнопкой M, активный горит на панели.',[
+ ['ptf','tl','PTF: поворот и наклон','Обычный режим для ходьбы и съёмки людей. Горизонт ровный.',a=>follow(a,[1,1,0],1,'PTF')],
+ ['pf','tl','PF: только поворот','Высота взгляда камеры не меняется, даже если рука качнулась вперёд.',a=>follow(a,[1,0,0],2,'PF')],
+ ['fpv','tl','FPV: поворот, наклон и крен','Камера повторяет всё, горизонт заваливается вместе с ручкой.',a=>follow(a,[1,1,1],5,'FPV')],
+ ['spin','j','SpinShot: вращение кадра джойстиком','Как FPV, но джойстик влево-вправо крутит телефон вокруг оси объектива.',async a=>{a.led(4);a.md('SpinShot');a.cap('Джойстик вправо: кадр вращается');await a.set({jx:1},250);await a.set({roll:170},1900);await a.set({jx:0},200);a.cap('Джойстик влево: вращается обратно');await a.set({jx:-1},250);await a.set({roll:0},1900);await a.set({jx:0},200)}]]],
+['joy','Джойстик','',[
+ ['x','j','Влево-вправо: повернуть телефон','',async a=>{for(const s of[1,-1]){a.cap(s>0?'Вправо':'Влево');await a.set({jx:s},200);await a.set({pan:s*38},1000);await a.set({jx:0},200);await a.w(250)}}],
+ ['y','j','Вверх-вниз: наклонить телефон','Направление можно перевернуть в настройках DJI Mimo.',async a=>{for(const s of[1,-1]){a.cap(s>0?'Вверх':'Вниз');await a.set({jy:s},200);await a.set({tilt:s*24},1000);await a.set({jy:0},200);await a.w(250)}}]]],
+['shut','Кнопка съёмки','Справа от джойстика, с точкой в центре.',[
+ ['1','1','Снять фото, начать или остановить запись','Если открыт просмотр снятого, вернёт к камере.',async a=>{await a.press('shut');a.k('rec');a.cap('Запись идёт');for(let i=0;i<4;i++){a.tag('00:0'+i);await a.w(650)}taps=0;await a.press('shut');a.k('rec',false);a.tag('');a.cap('Запись остановлена');await a.w(800)}],
+ ['2','2','Фото, не прерывая запись видео <em>Mimo</em>','',async a=>{a.k('rec');a.tag('00:07');a.cap('Идёт запись');await a.w(700);await a.press('shut',2);await a.flash();a.tag('00:08');a.cap('Фото сохранено, запись продолжается');await a.w(1300)}],
+ ['h','h','Серия снимков <em>Mimo</em>','Только в режиме фото.',async a=>{a.md('Фото');await a.hold('shut');a.cap('Пока держите, снимает подряд');for(let i=1;i<8;i++){a.tag(i+' фото');await a.flash()}await a.rel('shut');await a.w(700)}]]],
+['sw','Кнопка переключения','Под кнопкой съёмки, с двумя стрелками.',[
+ ['1','1','Основная или фронтальная камера <em>Mimo</em>','',async a=>{for(const s of[true,false]){taps=0;await a.press('sw');a.k('selfie',s);a.cap(s?'Фронтальная камера':'Основная камера');await a.w(1100)}}],
+ ['2','2','Горизонтально или вертикально','Мотор сам поворачивает телефон.',async a=>{await a.press('sw',2);a.cap('Телефон лёг горизонтально');a.k('land');await a.set({roll:90},1000);await a.w(800);taps=0;await a.press('sw',2);a.cap('И обратно в вертикаль');a.k('land',false);await a.set({roll:0},1000);await a.w(500)}],
+ ['3','3','Фото или видео <em>Mimo</em>','',async a=>{await a.press('sw',3);a.md('Фото');a.cap('Режим фото');await a.w(1000);taps=0;await a.press('sw',3);a.md('Видео');a.cap('Режим видео');await a.w(900)}],
+ ['h','h','Посмотреть снятое <em>Mimo</em>','Назад к камере: кнопка съёмки.',async a=>{await a.hold('sw');a.k('playb');a.cap('Просмотр');await a.rel('sw');await a.w(1000);await a.press('shut');a.k('playb',false);a.cap('Снова камера');await a.w(800)}]]],
+['wheel','Колёсико','Слева на ручке.',[
+ ['r','r','Приблизить или отдалить <em>Mimo</em>','',async a=>{a.cap('Приближение');await a.set({wh:-4,zoom:2.1},1500);await a.w(400);a.cap('Отдаление');await a.set({wh:4,zoom:1},1500)}],
+ ['1','1','Переключить колёсико: зум или фокус <em>Mimo</em>','',async a=>{await a.press('wheel');a.md('Фокус');a.cap('Теперь колёсико меняет фокус');await a.w(500);a.k('blur');await a.set({wh:-4},1000);await a.w(500);a.k('blur',false);await a.set({wh:4},1000);await a.w(400)}],
+ ['h','h','Включить или выключить подсветку','Нужен модуль. Когда подсветка включена, вращение меняет яркость, а одно нажатие переключает на теплоту света.',async a=>{a.k('mod');await a.hold('wheel');await a.set({lum:.6},300);await a.rel('wheel');a.cap('Вращение: яркость');await a.set({wh:-4,lum:1},900);await a.set({wh:4,lum:.35},900);await a.press('wheel');a.cap('После нажатия вращение меняет теплоту');await a.set({wh:-4,lum:.85,ct:'#ffb04a'},900);await a.set({wh:4,ct:'#b5e2ff'},900)}],
+ ['2','2','Что крутит колёсико: зум и фокус или свет','Только в DJI Mimo и с установленным модулем.',async a=>{a.k('mod');await a.set({lum:.4},300);a.cap('Колёсико меняет зум');await a.set({wh:-4,zoom:1.8},900);await a.press('wheel',2);a.cap('Теперь меняет свет');await a.set({wh:4,lum:1},900);await a.w(500)}]]],
+['module','Модуль слежения и света','Магнитный блок с камерой и лампой. Следит за человеком в обычной камере и других приложениях, без DJI Mimo. Внутри Mimo эти жесты отключены, там работает ActiveTrack. Жест показывайте с 0,5-3 м, следит модуль до 8 м. Уснул через 5 минут: нажмите курок.',[
+ ['palm','pl','Начать или остановить слежение','То же делает одно нажатие на курок. Зелёный огонёк: следит. Красный: нет.',async a=>{a.k('mod');a.k('selfie');a.md('');a.hand('palm');a.cap('Покажите модулю ладонь');await a.w(1200);await a.set({led:'#35c759'},100);a.hand('');a.cap('Зелёный: слежение включено');for(const p of[18,-18,0])await a.set({pan:p},900)}],
+ ['frame','fr','Сменить место в кадре','Жёлтый огонёк: встаньте, где нужно, и повторите жест. Вернуть как было: курок 2 раза.',async a=>{a.k('mod');a.k('selfie');a.md('');await a.set({led:'#35c759'},50);a.hand('frame');await a.w(900);await a.set({led:'#ffd42a'},100);a.cap('Жёлтый: слежение на паузе, можно сдвинуться');a.hand('');await a.w(1300);a.hand('frame');a.cap('Жест ещё раз: место запомнено');await a.w(800);await a.set({led:'#35c759'},100);a.hand('');await a.w(900)}],
+ ['vee','ve','Снять фото, начать или остановить запись','Сработает через 3 секунды, огонёк мигает жёлтым.',async a=>{a.k('mod');a.k('selfie');a.md('');a.hand('vee');await a.w(800);await a.set({led:'#ffd42a'},50);a.k('pulse');a.hand('');for(const n of[3,2,1]){a.tag(String(n));a.cap('Отсчёт: '+n);await a.w(750)}a.k('pulse',false);a.tag('');await a.flash();a.cap('Снято');await a.w(800)}],
+ ['light','1','Кнопки на самом модуле: яркость и теплота света','Одна кнопка по кругу: 4 ступени яркости и выключено. Вторая: 4 оттенка от тёплого к холодному. Колёсиком на ручке ступеней восемь.',async a=>{a.k('mod');for(const l of[.25,.5,.75,1]){a.cap('Яркость, ступень '+l*4);await a.set({lum:l},450)}for(const c of['#ffe3b0','#dff2ff','#a8dcff','#ffb04a']){a.cap('Оттенок света');await a.set({ct:c},500)}a.cap('Выключено');await a.set({lum:0},500)}]]],
+['app','Режимы приложения','Выбираются на экране DJI Mimo, запускаются кнопкой съёмки. Набор может меняться с обновлениями.',[
+ ['dyn','e','Dynamic Zoom: фон растёт или сжимается, человек нет','Обведите человека и отходите назад, зум приложение ведёт само.',async a=>{a.md('Dynamic Zoom');await a.press('shut');a.k('rec');a.cap('Отходите назад, зум догоняет');await a.set({bz:1.9},3200);await a.w(500);a.k('rec',false)}],
+ ['tl','e','Timelapse: долгое в коротком, камера стоит','Нужен штатив. Пример из видео: 10 минут съёмки дают ролик на 40 секунд.',async a=>{a.md('Timelapse');await a.press('shut');a.k('rec');a.cap('Камера стоит, время ускорено');for(let i=1;i<9;i++){a.tag(i+' мин');await a.set({px:i%2?30:-30},260)}a.k('rec',false);a.tag('')}],
+ ['ml','e','Motion timelapse: то же, но камера медленно едет','Слева направо, справа налево или по своим точкам.',async a=>{a.md('Motion timelapse');await a.set({pan:-30},500);await a.press('shut');a.k('rec');a.cap('Стабилизатор сам ведёт камеру');await a.set({pan:30},3400);a.k('rec',false)}],
+ ['hl','e','Hyperlapse: ускоренная съёмка на ходу','Скорость автоматическая или от 5x до 30x.',async a=>{a.md('Hyperlapse');await a.press('shut');a.k('rec');a.cap('Вы идёте, ролик ускорен');await a.set({zoom:2.3},1500);a.k('rec',false);await a.w(400)}],
+ ['pano','e','Panorama: широкий снимок из нескольких кадров','Стабилизатор поворачивается сам. Надёжнее со штатива, но можно и с рук.',async a=>{a.md('Pano');await a.press('shut');a.cap('Поворот, кадр, поворот, кадр');for(const p of[-34,0,34]){await a.set({pan:p},600);await a.flash()}await a.w(400)}],
+ ['slow','e','Slow Motion: замедление в 4 или 8 раз','',async a=>{a.md('Slow Motion');a.cap('Обычная скорость');await a.set({px:50},500);await a.set({px:0},500);a.cap('В ролике то же движение медленнее');await a.set({px:50},2200);await a.set({px:0},2200)}]]],
+['body','Удлинитель, штатив, сброс','',[
+ ['rod','x','Вытянуть удлинитель','До 21,5 см. После съёмки задвиньте: за неделю в вытянутом виде пружина может деформироваться.',async a=>{await a.set({all:sm?.54:.74},400);a.cap('Тянем верхнюю часть вверх');await a.set({ext:190},1500);await a.w(1200);a.cap('Задвигаем обратно');await a.set({ext:0},1100)}],
+ ['legs','x','Разложить ножки штатива','Встроены в низ ручки.',async a=>{await a.set({all:sm?.72:1},400);a.k('tri');a.cap('Ножки раскрыты, ставим на ровное');await a.w(2000)}],
+ ['bt','a3','Сбросить Bluetooth, если не подключается','Курок, съёмка и переключение одновременно. Перед этим удалите стабилизатор из списка Bluetooth в телефоне, после сброса подключите заново.',async a=>{a.cap('Держим три кнопки');a.hold('trig').catch(()=>{});a.hold('shut').catch(()=>{});await a.hold('sw');await a.w(1100);for(const b of['trig','shut','sw'])$('b-'+b).classList.remove('p');a.led(-1);a.cap('Bluetooth сброшен, подключите заново');await a.w(1300)}]]]
+];
+const mm=s=>(s>=3600?Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0'):Math.floor(s/60))+':'+String(s%60).padStart(2,'0');
+const links=k=>(VID[k]||[]).map(v=>{const[id,n]=CH[v[0]],t=+v.slice(1);return`<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}&t=${t}s">${n}, с ${mm(t)}</a>`}).join('');
+const D={};
+// Сценарии: [название, пояснение, видео, [[текст, какую анимацию показать]]]
+const SC=[
+['Себя со штатива, без оператора','В обычной камере телефона. Нужен модуль и подключённый Bluetooth.',['d88','r961'],[
+ ['Разложите ножки и поставьте на ровное','body-legs'],['Поставьте модуль камерой к себе, встаньте в 0,5-3 м и покажите ладонь','module-palm'],['Сдвиньтесь в кадре, если нужно: жест двумя «L»','module-frame'],['Покажите V, через 3 секунды пойдёт запись. Ещё раз V, чтобы остановить','module-vee']]],
+['Себя на вытянутой руке','Основной камерой, в кадр попадёт больше фона.',['u85'],[
+ ['Вытяните удлинитель и выставьте верхний мотор параллельно земле','body-rod'],['Разверните телефон камерой к себе: курок 3 раза','trig-3'],['Начните запись','shut-1']]],
+['Человека на ходу','Идите рядом с ним или следом.',['a58'],[
+ ['Включите режим PTF кнопкой M','modes-ptf'],['Поставьте человека в центр и нажмите курок','trig-1'],['Начните запись и идите рядом','shut-1']]],
+['Обход вокруг человека или машины','Держите стабилизатор курком к объекту.',['f68'],[
+ ['Включите режим PF кнопкой M','modes-pf'],['Объект в центр, курок 1 раз','trig-1'],['Начните запись и обходите по кругу. Курок не зажимайте: Lock для обхода не подходит','shut-1']]],
+['Ровный наезд или отъезд по прямой','Направление камеры не собьётся, даже если качнулась рука.',['f132'],[
+ ['Наведите камеру и начните запись','shut-1'],['Зажмите курок и идите вперёд или назад','trig-h']]],
+['Вращающийся кадр','',['f110','r811'],[
+ ['Включите SpinShot кнопкой M, объект поставьте в центр','m-1'],['Начните запись','shut-1'],['Идите вперёд или назад и ведите джойстик вбок','modes-spin']]],
+['Закат или облака в ускорении','В DJI Mimo.',['j3886'],[
+ ['Разложите ножки и поставьте на ровное','body-legs'],['Выберите Timelapse и длительность съёмки, нажмите кнопку съёмки','app-tl'],['Хотите движение в кадре, включите Motion timelapse','app-ml']]],
+['Широкий пейзаж','В DJI Mimo.',['j3770'],[
+ ['Поставьте на штатив или держите руку неподвижно','body-legs'],['Выберите Panorama и нажмите кнопку съёмки. Дальше стабилизатор повернётся сам','app-pano']]]
+];
+// Неполадки: [симптом, шаги, анимация]
+const FX=[
+['Телефон заваливается или висит',['Нажмите M: если не горит ни один значок режима, стабилизация выключена.','Проверьте, что зажим стоит по центру телефона и метки совпали.','Удлинитель вытянут: выставьте верхний мотор параллельно земле.'],'start-mode'],
+['Стабилизация есть, но горизонт кривой',['Скорее всего включён FPV или SpinShot, в них крен ручки передаётся в кадр. Переключите кнопкой M на PTF или PF.','Два раза нажмите курок, телефон вернётся в центр.'],'modes-ptf'],
+['Не подключается Bluetooth',['Удалите стабилизатор из списка Bluetooth в телефоне.','Зажмите вместе курок, кнопку съёмки и кнопку переключения дольше чем на секунду.','Выберите в Bluetooth новое имя устройства, затем перезапустите DJI Mimo.'],'body-bt'],
+['Модуль не реагирует на жесты',['Закройте DJI Mimo: в нём жесты модуля отключены. Откройте обычную камеру.','Проверьте, что Bluetooth подключён.','Встаньте в 0,5-3 м, при хорошем свете. Модуль следит только за людьми.'],'module-palm'],
+['Огонёк модуля не горит',['Нажмите курок: после 5 минут без дела модуль засыпает.','Не помогло: проверьте, что метки на зажиме и стабилизаторе совпали.'],''],
+['Кнопка не срабатывает в обычной камере',['Строки с пометкой Mimo рассчитаны на DJI Mimo.','Остальное зависит от модели телефона, список есть на <a href="https://www.dji.com/osmo-mobile-7-series" target="_blank" rel="noopener">сайте DJI</a>.'],''],
+['Телефон не заряжается',['От порта на ручке: выключите стабилизатор. Индикатор батареи должен быть жёлтым или зелёным. Некоторым телефонам нужно ещё нажать M.','От модуля: нажмите M 2 раза при включённом стабилизаторе.'],'m-2'],
+['Мигают значки режимов',['По очереди: идёт обновление, подождите и не закрывайте Mimo.','Все сразу: обновление сорвалось или сбой. Перезапустите Mimo, подключитесь заново и повторите.'],'']
+];
+const row=(k,g,t,s,f,l)=>{D[k]={g,t,f};return`<div class="row" id="r-${k}"><button data-k="${k}"><span class="g"><i>${[...G[g][1]].map(c=>`<b class="${c==='-'?'h':c==='o'?'o':''}"></b>`).join('')}</i>${G[g][0]}</span><span class="t">${t}${s?`<small>${s}</small>`:''}</span></button>${l?`<div class="v">${l}</div>`:''}</div>`};
+$('secs').innerHTML=S.map(([id,n,p,rows])=>`<section id="${id}"><h2>${n}</h2>${p?`<p>${p}</p>`:''}${VID[id]?`<div class="v" style="padding-left:0">${links(id)}</div>`:''}<div>${rows.map(([r,g,t,s,f])=>row(id+'-'+r,g,t,s,f,links(id+'-'+r))).join('')}</div></section>`).join('');
+$('scs').innerHTML=SC.map(([n,p,v,st],i)=>{VID['sc'+i]=v;return`<div class="sc"><h3>${n}</h3>${p?`<span class="mut">${p}</span>`:''}<div class="v">${links('sc'+i)}</div><div>${st.map(([t,ref],m)=>row('sc'+i+'-'+m,D[ref].g,(m+1)+'. '+t,'',D[ref].f,'')).join('')}</div></div>`}).join('');
+$('fixes').innerHTML=FX.map(([n,li,ref],i)=>{if(ref)D['fx'+i]={...D[ref]};return`<div class="fix"><h3>${n}</h3><ol>${li.map(x=>`<li>${x}</li>`).join('')}</ol>${ref?`<button class="show" id="r-fx${i}" data-k="fx${i}">Показать на рисунке</button>`:''}</div>`}).join('');
+$('nav').innerHTML='<a href="#want">Хочу снять</a>'+S.map(s=>`<a href="#${s[0]}">${s[1]}</a>`).join('')+'<a href="#lights">Индикаторы</a><a href="#fix">Не работает</a>';
+const play=async k=>{
+ const my=++tok,a=mk(my),d=D[k];cur=k;
+ document.querySelectorAll('.row.on,.show.on').forEach(e=>e.classList.remove('on'));$('r-'+k).classList.add('on');
+ $('cnt').innerHTML=G[d.g][0]+'<i>'+[...G[d.g][1]].filter(c=>c!=='o').map(c=>`<b class="${c==='-'?'h':''}"></b>`).join('')+'</i>';
+ try{for(let i=0;i<2;i++){await reset(a);a.cap(d.t.replace(/ <em>.*/,''));await a.w(500);await d.f(a);await a.w(900)}await reset(a);a.cap(d.t.replace(/ <em>.*/,''))}catch(e){if(e!==0)throw e}};
+document.addEventListener('click',e=>{const r=e.target.closest('[data-k]');if(r)return play(r.dataset.k);const b=e.target.closest('[data-b]');if(b)$(b.dataset.b).scrollIntoView()});
+$('again').addEventListener('click',()=>play(cur));
+const fit=()=>{const b=$('box'),h=b.clientHeight;sm=h<420;const k=Math.min(b.clientWidth/400,h/(sm?425:590),1.5);rig.style.setProperty('--k',k);rig.style.setProperty('--top',(sm?0:Math.max(0,(h-585*k)/2))+'px')};
+const ro=new ResizeObserver(fit);ro.observe($('box'));fit();
+play(cur);
+}
+</script>
+</body></html>
